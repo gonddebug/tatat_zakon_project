@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Язык Закона: Русско-Татарский Глоссарий</title>
+    <style>
+        :root {
+            --tt-green: #00843D;
+            --tt-red: #D52B1E;
+            --tt-white: #FFFFFF;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        header {
+            background-color: var(--tt-green);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--tt-red);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .search-box {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--tt-green);
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background-color: var(--tt-green);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .evidence-img {
+            width: 100px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .evidence-img:hover {
+            transform: scale(2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Язык Закона</h1>
+    <p>Интерактивный глоссарий юридических терминов (Русский / Татарский)</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="Поиск термина (например: Закон, Суд, Права)...">
+
+    <table id="termsTable">
+        <thead>
+            <tr>
+                <th>Термин (RU)</th>
+                <th>Перевод (TAT)</th>
+                <th>Доказательство (Фото)</th>
+                <th>Контекст</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Закон</td>
+                <td><b>Канун</b></td>
+                <td><img src="img/foto1.jpg" alt="Фото" class="evidence-img" title="Клик для увеличения"></td>
+                <td>Арабский корень. Основной термин.</td>
+            </tr>
+            <tr>
+                <td>Гражданин</td>
+                <td><b>Ватандаш</b></td>
+                <td><img src="img/foto2.jpg" alt="Фото" class="evidence-img"></td>
+                <td>Подчеркивает связь с Отечеством.</td>
+            </tr>
+            <tr>
+                <td>Собственность</td>
+                <td><b>Милек</b></td>
+                <td><img src="img/foto3.jpg" alt="Фото" class="evidence-img"></td>
+                <td>Обозначает имущественные права.</td>
+            </tr>
+            <tr>
+                <td>Правосудие</td>
+                <td><b>Гадәлләт</b></td>
+                <td><img src="img/foto4.jpg" alt="Фото" class="evidence-img"></td>
+                <td>Синоним высшей справедливости.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="footer">
+    Индивидуальный проект по обществознанию | 2026
+</div>
+
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toUpperCase();
+        let rows = document.querySelector("#termsTable tbody").rows;
+        
+        for (let i = 0; i < rows.length; i++) {
+            let firstCol = rows[i].cells[0].textContent.toUpperCase();
+            let secondCol = rows[i].cells[1].textContent.toUpperCase();
+            if (firstCol.indexOf(filter) > -1 || secondCol.indexOf(filter) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }      
+        }
+    });
+</script>
+
+</body>
+</html>
